@@ -43,7 +43,7 @@ A utilização dos princípios nos ajudou a criar um sistema mais claro e bem es
 * Snippet:
 
 #### 2. Princípio Aberto/Fechado
-* Contexto de utilização: Com a introdução do Adapter, o sistema de autenticação pode ser facilmente estendido para suportar novos tipos de usuários (como chefs de cozinha ou gerentes, por exemplo) sem a necessidade de modificar o código existente. Basta criar novos serviços de autenticação específicos e, se necessário, ajustá-los no Adapter.
+* Contexto de utilização: Com a introdução do Adapter, o sistema de autenticação pode ser facilmente estendido para suportar novos tipos de usuários (como _chefs_ de cozinha ou gerentes, por exemplo) sem a necessidade de modificar o código existente. Basta criar novos serviços de autenticação específicos e, se necessário, ajustá-los no Adapter.
 * Snippet:
 
 #### 3. Princípio 
