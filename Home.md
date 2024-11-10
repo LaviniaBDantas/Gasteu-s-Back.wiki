@@ -31,6 +31,12 @@ Ao desenvolver este sistema gerenciador para um restaurante com Backend em Java,
 
 #### 5. Adapter
 * Contexto de utilização: o uso desse padrão foi pensado para adaptar as classes de AutenticacaoClienteService e AutenticacaoFuncionarioService para algo mais unificado, tendo em vista que ambas as classes implementam UserDetailsService, mas têm métodos diferentes para buscar informações do usuário no repositório (AutenticacaoClienteService usa o CPF do cliente e AutenticacaoFuncionarioService usa o número da carteira). O objetivo seria criar uma classe Adapter que unifica a forma como a autenticação é tratada, independentemente se é um cliente ou funcionário. A Adapter traduzirá as chamadas de autenticação para as classes correspondentes, dependendo do contexto.
+
+Interface AutenticacaoService: Define um método autenticar que unifica o processo de autenticação.
+
+Classe AutenticacaoAdapter: Implementa AutenticacaoService e faz a ponte entre AutenticacaoClienteService e AutenticacaoFuncionarioService. Tenta primeiro autenticar como cliente e, se falhar, tenta como funcionário.
+
+
 * Snippet: 
 
 
