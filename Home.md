@@ -7,25 +7,25 @@
 
 ![image](https://github.com/user-attachments/assets/e1ed4840-e09a-4914-b12e-9e69b1d6cc46)
 
-##Padrões de projeto
+## Padrões de projeto
 Ao desenvolver este sistema gerenciador para um restaurante com Backend em Java, utilizamos padrões de projeto para garantir que o software seja robusto, escalável e de fácil manutenção. Veja a seguir os padrões utilizados no desenvolvimento do nosso projeto. 
 
 ### 1. Factory
-#### Contexto de utilização:
-#### Snippet:
+#### * Contexto de utilização:
+#### * Snippet:
 
 ### 2. Template
-#### Contexto de utilização:
-#### Snippet:
+#### * Contexto de utilização:
+#### * Snippet:
 
 ### 3. DTO
-#### Contexto de utilização:
-#### Snippet:
+#### * Contexto de utilização:
+#### * Snippet:
 
 ### 4. Facade
-#### Contexto de utilização:
-#### Snippet:
+#### * Contexto de utilização:
+#### * Snippet:
 
 ### 5. Adapter
-#### Contexto de utilização:
-#### Snippet:
+#### * Contexto de utilização:
+#### * Snippet:
