@@ -30,8 +30,8 @@ Ao desenvolver este sistema gerenciador para um restaurante com Backend em Java,
 * Snippet:
 
 #### 5. Adapter
-* Contexto de utilização:
-* Snippet:
+* Contexto de utilização: o uso desse padrão foi pensado para adaptar as classes de AutenticacaoClienteService e AutenticacaoFuncionarioService para algo mais unificado, tendo em vista que ambas as classes implementam UserDetailsService, mas têm métodos diferentes para buscar informações do usuário no repositório (AutenticacaoClienteService usa o CPF do cliente e AutenticacaoFuncionarioService usa o número da carteira). O objetivo seria criar uma classe Adapter que unifica a forma como a autenticação é tratada, independentemente se é um cliente ou funcionário. A Adapter traduzirá as chamadas de autenticação para as classes correspondentes, dependendo do contexto.
+* Snippet: 
 
 
 
@@ -42,8 +42,8 @@ A utilização dos princípios nos ajudou a criar um sistema mais claro e bem es
 * Contexto de utilização:
 * Snippet:
 
-#### 2. Princípio
-* Contexto de utilização:
+#### 2. Princípio Aberto/Fechado
+* Contexto de utilização: Com a introdução do Adapter, o sistema de autenticação pode ser facilmente estendido para suportar novos tipos de usuários (como chefs de cozinha ou gerentes, por exemplo) sem a necessidade de modificar o código existente. Basta criar novos serviços de autenticação específicos e, se necessário, ajustá-los no Adapter.
 * Snippet:
 
 #### 3. Princípio 
