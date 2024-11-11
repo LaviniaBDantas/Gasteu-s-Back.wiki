@@ -61,7 +61,7 @@ Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e d
 * Contexto de utilização:
 * Snippet:
 
-#### 4. Facade
+#### 4. Proxy
 * Contexto de utilização:
 * Snippet:
 
