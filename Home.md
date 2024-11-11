@@ -138,6 +138,9 @@ A utilização dos princípios nos ajudou a criar um sistema mais claro e bem es
 
 * Snippet:
 
+<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/1d5cafeb-779e-480a-aef3-e0557d851434">
+<br>
+<img width="605" alt="Captura de tela 2024-11-10 224638" src="https://github.com/user-attachments/assets/d8933390-1e1f-4bb9-a002-89d6745c9385">
 
 ## Framework 
 * O framework utilizado para o desenvolvimento do sistema foi o Spring Data em conjunto com o Spring Boot para a conexão e interação com o banco de dados, além da persistência das informações utilizando a JPA (Java Persistence API). Além disso, utilizamos também, o framework Hibernate para facilitar a interação entre a aplicação Java e um banco de dados relacional, e o padrão JWT para a criptografia de senhas e geração de tokens.
