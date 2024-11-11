@@ -15,11 +15,47 @@ Ao desenvolver este sistema gerenciador para um restaurante com Backend em Java,
 
 #### 1. Factory
 * Contexto de utilização:
+O Factory foi utilizado para a criação de objetos Cliente e Funcionario. Isso centralizou a lógica de criação e facilita a manutenção, caso novas regras ou tipos de usuários sejam adicionados.
+
+Antes do Factory, toda a lógica de criação estava nos controllers de Cliente e Funcionário, é possível verificar isso no trecho de código comentado desses dois controllers.
+
+### Benefícios da aplicação do padrão Factory:
+
+1. **Centralização da lógica de criação**: A lógica de criação de instâncias de `Cliente` e `Funcionario` agora está encapsulada em um único lugar (nas classes `ClienteFactory` e `FuncionarioFactory`). Isso facilita a manutenção.
+2. **Facilidade de extensão**: Se no futuro for necessário criar novos tipos de usuários (por exemplo, `ClienteVIP`, `FuncionarioTemporario`, etc.), facilmente será possível estender as factories para lidar com essas novas classes, sem precisar modificar a lógica dos controladores.
+3. **Redução de acoplamento**: Os controladores não precisam mais saber como criar os objetos `Cliente` ou `Funcionario` detalhadamente. Eles apenas delegam essa responsabilidade à factory, o que reduz o acoplamento entre os controladores e as classes de modelo.
 * Snippet:
+<img width="605" alt="Captura de tela 2024-11-10 224638" src="https://github.com/user-attachments/assets/d8933390-1e1f-4bb9-a002-89d6745c9385">
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/d89ce2cb-ec2b-4ee1-9b05-ede24df0ef6e">
+
+Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e depois do Factory. Para funcionário foi similar:
+
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/572c6bdc-c062-44f0-9682-496d8cd7baea">
+
+
 
 #### 2. Template
-* Contexto de utilização:
+* Contexto de utilização: As classes `FuncionarioFactory` e `ClienteFactory` repetiam alguns passos para criação de seus objetos, variando em alguns detalhes, como a definição da Role e alguns campos de cadastro distintos. Para evitar essa duplicidade de código e fortaceler a responsabilidade única, criamos uma classe abstrata `FactoryTemplate`, que define o esqueleto do processo de criação de usuários, deixando para as subclasses a responsabilidade de fornecer os detalhes específicos, como o tipo de Role, o tipo de usuário a ser instanciado e como processar os dados adicionais (como a foto de perfil ou o currículo). 
+
+**ClienteFactory** e **FuncionarioFactory** passaram a extender de FactoryTemplate. Cada uma dessas classes utiliza suas próprias classes de dados (`DadosCadastroCliente` e `DadosCadastroFuncionario`, respectivamente). Elas implementam métodos específicos para criar a instância do seu tipo de usuário, atribuir a `Role` e processar os dados adicionais (foto de perfil no caso de `Cliente` e currículo no caso de `Funcionario`). Como as classes usam tipos genéricos, o casting é feito nos métodos abstratos, mas de forma controlada, garantindo que cada factory lide apenas com seu tipo específico de dados.
+
+### Benefícios:
+
+1. **Reutilização de Lógica Comum**:
+    - A lógica comum de criação de usuários (como a busca pela `Role` e o processo geral de atribuição de dados) é centralizada na classe `UsuarioFactory`. Isso evita duplicação de código em `ClienteFactory` e `FuncionarioFactory`, promovendo reutilização.
+2. **Flexibilidade**:
+    - Esse design permite que você adicione facilmente novas fábricas no futuro (por exemplo, `GerenteFactory` ou `EstagiarioFactory`) sem alterar a estrutura existente. Basta criar uma nova subclasse de `UsuarioFactory`, implementar os métodos abstratos e a lógica específica para esse novo tipo de usuário.
+3. **Separação de Responsabilidades**:
+    - Cada classe de fábrica (`ClienteFactory`, `FuncionarioFactory`) é responsável por manipular somente as informações pertinentes ao seu tipo de usuário. Isso melhora a clareza do código e facilita a manutenção.
+4. **Evita acoplamento desnecessário**:
+    - Como não há mais a necessidade de uma interface comum para os dados de cadastro, as classes de dados (`DadosCadastroCliente` e `DadosCadastroFuncionario`) permanecem simples e focadas em suas responsabilidades específicas, sem serem forçadas a compartilhar uma interface ou classe base que pode não ser relevante para ambas.
 * Snippet:
+<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/1d5cafeb-779e-480a-aef3-e0557d851434">
+<br>
+<img width="605" alt="Captura de tela 2024-11-10 224638" src="https://github.com/user-attachments/assets/d8933390-1e1f-4bb9-a002-89d6745c9385">
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/d89ce2cb-ec2b-4ee1-9b05-ede24df0ef6e">
+
+
 
 #### 3. DTO
 * Contexto de utilização:
