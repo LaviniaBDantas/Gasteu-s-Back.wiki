@@ -79,8 +79,7 @@ Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e d
 * Snippet:
 <img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/f48d7e60-f56d-4ad9-afe3-1df0ab01bda0">
 <br> 
-<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/74a47c6a-0725-4c5c-949c-ba5548ce0b1a">
-
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/13c856dc-832f-4949-ac54-6549b23813de">
 #### Benefícios da aplicação do padrão Proxy:
 
 1. **Centralização de Lógica:** Em vez de espalhar a lógica de validação em várias partes do código (por exemplo, diretamente em cada controlador), o proxy centraliza essa lógica e facilita futuras modificações.
