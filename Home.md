@@ -5,6 +5,8 @@
 Este sistema foi projetado para suportar transações robustas e seguras para um restaurante, nesse caso, o fictício restaurante "Gusteau’s".
 O projeto representa um sistema que atende algumas das necessidades de um restaurante real, como a reserva de mesas, cadastro dos clientes, cadastro e login dos funcionários, visualização de pratos disponíveis e suas notas, dadas por críticos. Tudo isso visando facilitar o funcionamento do Gusteau’s. 
 Decidimos implementar este software com o objetivo de integrar e aplicar os conhecimentos adquiridos até o momento, abrangendo as áreas de Front-End, Back-End e Banco de Dados, para colocar em prática toda a teoria estudada e consolidar nossas habilidades de desenvolvimento.
+
+<br><br>
 ![image](https://github.com/user-attachments/assets/e1ed4840-e09a-4914-b12e-9e69b1d6cc46)
 
 
