@@ -80,7 +80,10 @@ Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e d
 <img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/f48d7e60-f56d-4ad9-afe3-1df0ab01bda0">
 <br> 
 <img width="605" alt="image" src="https://github.com/user-attachments/assets/13c856dc-832f-4949-ac54-6549b23813de">
-#### Benefícios da aplicação do padrão Proxy:
+<br>
+
+
+### Benefícios da aplicação do padrão Proxy:
 
 1. **Centralização de Lógica:** Em vez de espalhar a lógica de validação em várias partes do código (por exemplo, diretamente em cada controlador), o proxy centraliza essa lógica e facilita futuras modificações.
 2. **Manutenibilidade:** Caso a lógica de validação de telefone mude no futuro (como adicionar mais validações ou alterar a forma como a validação é feita), você só precisaria atualizar o proxy, e todas as interações com a atualização do telefone no sistema estariam automaticamente ajustadas.
