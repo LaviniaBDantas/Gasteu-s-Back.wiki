@@ -2,7 +2,7 @@
 
   
 ## Introdução 
-Este sistema foi projetado para suportar transações robustas e seguras para um restaurante, nesse caso, o fictício "Gusteau’s".
+Este sistema foi projetado para suportar transações robustas e seguras para um restaurante, nesse caso, o fictício restaurante "Gusteau’s".
 O projeto representa um sistema que atende algumas das necessidades de um restaurante real, como a reserva de mesas, cadastro dos clientes, cadastro e login dos funcionários, visualização de pratos disponíveis e suas notas, dadas por críticos. Tudo isso visando facilitar o funcionamento do Gusteau’s. 
 
 
@@ -38,7 +38,8 @@ Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e d
 
 **ClienteFactory** e **FuncionarioFactory** passaram a extender de FactoryTemplate. Cada uma dessas classes utiliza suas próprias classes de dados (`DadosCadastroCliente` e `DadosCadastroFuncionario`, respectivamente). Elas implementam métodos específicos para criar a instância do seu tipo de usuário, atribuir a `Role` e processar os dados adicionais (foto de perfil no caso de `Cliente` e currículo no caso de `Funcionario`). Como as classes usam tipos genéricos, o casting é feito nos métodos abstratos, mas de forma controlada, garantindo que cada factory lide apenas com seu tipo específico de dados.
 
-### Benefícios:
+### Benefícios da aplicação do padrão Template:
+
 
 1. **Reutilização de Lógica Comum**:
     - A lógica comum de criação de usuários (como a busca pela `Role` e o processo geral de atribuição de dados) é centralizada na classe `UsuarioFactory`. Isso evita duplicação de código em `ClienteFactory` e `FuncionarioFactory`, promovendo reutilização.
@@ -57,12 +58,32 @@ Veja o exemplo do controller para cadastro cliente, antes (trecho comentado) e d
 
 
 #### 3. DTO
-* Contexto de utilização:
+* Contexto de utilização: O objetivo principal desses `DTOs` é oferecer uma maneira prática e organizada de transferir os dados de clientes e funcionários, sem revelar diretamente os detalhes dos modelos de domínio (como `Cliente` e `Funcionario`). Ao utilizar `DTOs`, conseguimos separar a lógica de negócios da camada de apresentação, garantindo que apenas as informações essenciais sejam enviadas para o cliente ou a interface do usuário. Isso torna o sistema mais seguro, eficiente e fácil de manter, já que mudanças nos modelos de domínio podem ser feitas sem impactar a comunicação entre as camadas da aplicação.
+
 * Snippet:
+<img width="605" alt="Captura de tela 2024-11-10 224638" src="https://github.com/user-attachments/assets/7cd5f651-0018-43bd-a9bc-e63abd41109a">
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/782264af-b0c6-4416-bc5e-f05822f12359">
+
+### Benefícios da aplicação do padrão Proxy:
+1. **Redução da transferência de dados:** A quantidade de dados transferidos entre as camadas da aplicação é reduzida, incluindo apenas as informações relevantes para a operação ou a visualização.
+2. **Segurança:** Ao impedir a exposição de dados sensíveis que possam existir nos modelos de domínio, como senhas ou informações confidenciais, o código fica mais seguro.
+3. **Manutenibilidade e escalabilidade:** Melhoria na manutenibilidade e escalabilidade do código, pois mudanças nos modelos de domínio podem ser feitas sem impactar diretamente a API ou a camada de apresentação.
 
 #### 4. Proxy
-* Contexto de utilização:
+* Contexto de utilização: O Proxy neste cenário atua como uma camada adicional entre o controlador e o objeto de domínio `Cliente`, permitindo que validações ou outras operações de controle sejam feitas antes da execução da operação desejada. Ele ajuda a separar responsabilidades, tornar o código mais modular e facilitar a manutenção e a escalabilidade. Com o proxy, a lógica de negócios associada ao cliente (como a atualização de atributos como o telefone) fica separada do controlador, o que facilita a modificação e manutenção dessa lógica sem impactar outras partes do sistema. 
+
+O `ClienteProxy` encapsula o objeto real `Cliente` e oferece um método adicional, `atualizarTelefone`, que faz a validação do novo telefone antes de realizar a alteração no banco de dados. Agora, a validação do telefone é feita dentro do proxy, o que permite centralizar o controle e a lógica de validação, mantendo a classe `ControllerCliente` mais limpa e com responsabilidades menores. Caso o telefone seja inválido (nulo ou vazio), a função retorna um erro com a resposta `badRequest`. Se o telefone for válido, a função atualiza o cliente e salva no banco de dados, retornando uma resposta bem-sucedida.
+
 * Snippet:
+<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/f48d7e60-f56d-4ad9-afe3-1df0ab01bda0">
+<br> 
+<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/74a47c6a-0725-4c5c-949c-ba5548ce0b1a">
+
+### Benefícios da aplicação do padrão Proxy:
+
+1. **Centralização de Lógica:** Em vez de espalhar a lógica de validação em várias partes do código (por exemplo, diretamente em cada controlador), o proxy centraliza essa lógica e facilita futuras modificações.
+2. **Manutenibilidade:** Caso a lógica de validação de telefone mude no futuro (como adicionar mais validações ou alterar a forma como a validação é feita), você só precisaria atualizar o proxy, e todas as interações com a atualização do telefone no sistema estariam automaticamente ajustadas.
+3. **Segurança e Controle:** O proxy pode ser útil para controle de acesso ou segurança, já que ele pode ser colocado entre o cliente e o banco de dados, interceptando as operações para validar ou aplicar regras específicas antes de permitir que o código real seja executado.
 
 #### 5. Adapter
 * **Contexto de utilização:** o uso desse padrão foi pensado para adaptar as classes de AutenticacaoClienteService e AutenticacaoFuncionarioService para algo mais unificado, tendo em vista que ambas as classes implementam UserDetailsService, mas têm métodos diferentes para buscar informações do usuário no repositório (AutenticacaoClienteService usa o CPF do cliente e AutenticacaoFuncionarioService usa o número da carteira). 
