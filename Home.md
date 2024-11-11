@@ -4,7 +4,7 @@
 ## Introdução 
 Este sistema foi projetado para suportar transações robustas e seguras para um restaurante, nesse caso, o fictício restaurante "Gusteau’s".
 O projeto representa um sistema que atende algumas das necessidades de um restaurante real, como a reserva de mesas, cadastro dos clientes, cadastro e login dos funcionários, visualização de pratos disponíveis e suas notas, dadas por críticos. Tudo isso visando facilitar o funcionamento do Gusteau’s. 
-Decidimos implementar este software com o objetivo de integrar e aplicar os conhecimentos adquiridos até o momento, abrangendo as áreas de Front-End, Back-End e Banco de Dados, para colocar em prática toda a teoria estudada e consolidar nossas habilidades de desenvolvimento.
+Decidimos implementar este software com o objetivo de integrar e aplicar os conhecimentos adquiridos até o momento, abrangendo as áreas de Front-End, Back-End e Banco de Dados e padrões de projeto, para colocar em prática toda a teoria estudada e consolidar nossas habilidades de desenvolvimento.
 
 <br><br>
 ![image](https://github.com/user-attachments/assets/e1ed4840-e09a-4914-b12e-9e69b1d6cc46)
@@ -142,7 +142,7 @@ A utilização dos princípios nos ajudou a criar um sistema mais claro e bem es
 
 * A decisão de utilizar esses frameworks foi motivada por sua capacidade de simplificar e padronizar a conexão com o banco de dados, oferecendo funcionalidades avançadas para gerenciar persistência de dados com Spring Data JPA, além disso, também escolhemos o SSpring por ser um dos frameworks mais populares no desenvolvimento de aplicações Java, que oferece um ecossistema robusto para criação de aplicações de forma modular e eficiente.
 
-*Veja um exemplo da utilização do Framework Spring, onde utilizamos a anotação `@Autowired` que é um mecanismo usado para realizar a injeção de dependência automaticamente. Ela permite que o Spring forneça (ou "injete") a instância de um objeto necessário (uma dependência) em uma classe, sem que o desenvolvedor precise criar a instância manualmente.
+* Veja um exemplo da utilização do Framework Spring, onde utilizamos a anotação `@Autowired` que é um mecanismo usado para realizar a injeção de dependência automaticamente. Ela permite que o Spring forneça (ou "injete") a instância de um objeto necessário (uma dependência) em uma classe, sem que o desenvolvedor precise criar a instância manualmente.
 
 #### Snippet: 
 
