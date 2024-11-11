@@ -5,7 +5,8 @@
 Este sistema foi projetado para suportar transações robustas e seguras para um restaurante, nesse caso, o fictício restaurante "Gusteau’s".
 O projeto representa um sistema que atende algumas das necessidades de um restaurante real, como a reserva de mesas, cadastro dos clientes, cadastro e login dos funcionários, visualização de pratos disponíveis e suas notas, dadas por críticos. Tudo isso visando facilitar o funcionamento do Gusteau’s. 
 Decidimos implementar este software com o objetivo de integrar e aplicar os conhecimentos adquiridos até o momento, abrangendo as áreas de Front-End, Back-End e Banco de Dados e padrões de projeto, para colocar em prática toda a teoria estudada e consolidar nossas habilidades de desenvolvimento.
-<br>
+
+<br><br>
 ![image](https://github.com/user-attachments/assets/e1ed4840-e09a-4914-b12e-9e69b1d6cc46)
 
 
@@ -145,7 +146,16 @@ A utilização dos princípios nos ajudou a criar um sistema mais claro e bem es
 
 #### Snippet: 
 
-<img width="605" alt="Captura de tela 2024-11-10 224442" src="https://github.com/user-attachments/assets/5122d98f-876c-4490-9238-dfc02c7e5e09">
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/d0768168-1d73-4ecd-95ae-8aeeca48819f">
+<br>
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/9e1add8c-fc11-4846-b3a0-6a79f295e8a2">
+<br>
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/a6ed6e0e-8af5-4dc0-a00a-c36c889ab9ed">
+<br>
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/ff1c6247-ab34-4c81-a083-1621f6cfa195">
+
+
+
 
 ### Vantagens: 
 * O Spring possui uma excelente documentação disponível, o que facilita a resolução de dúvidas e problemas durante o desenvolvimento.
